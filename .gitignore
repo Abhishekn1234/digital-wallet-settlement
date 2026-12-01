@@ -1,0 +1,12 @@
+**/node_modules/
+**/.env
+**/.env.*
+!**/.env.example
+backend/.local-mongo/
+frontend/dist/
+coverage/
+*.log
+*.local
+.DS_Store
+.vscode/
+.idea/

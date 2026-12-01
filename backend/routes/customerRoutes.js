@@ -1,0 +1,12 @@
+const express = require("express");
+const controller = require("../controllers/customerController");
+const { protect, authorize } = require("../middleware/authMiddleware");
+const router = express.Router();
+router.use(protect, authorize("CUSTOMER"));
+router.get("/profile", controller.getProfile);
+router.get("/wallet", controller.getWallet);
+router.get("/merchants", controller.getMerchants);
+router.get("/transactions", controller.getTransactions);
+router.get("/transactions/:id", controller.getTransaction);
+router.post("/payments", controller.createPayment);
+module.exports = router;
