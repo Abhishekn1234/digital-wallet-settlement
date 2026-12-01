@@ -1,4 +1,4 @@
 {
   "version": 2,
-  "installCommand": "cd backend && npm ci"
+  "installCommand": "npm ci"
 }
