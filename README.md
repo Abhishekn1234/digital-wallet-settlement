@@ -70,7 +70,7 @@ The backend seed script refreshes all three accounts and prints their details. T
 
 ## Deployment setup
 
-The hosted Express API is available at `https://digital-wallet-settlement.vercel.app/api`; its local development address is `http://localhost:5000/api`. The repository also includes a Render blueprint for deploying the Express API and a Vercel rewrite configuration for the React single-page app. For a separate deployment, create the API service from `render.yaml`, configure `MONGO_URI` and the frontend origin as `CLIENT_URL`, then set `VITE_API_URL` in Vercel to the deployed API URL ending in `/api`. Production frontend builds use the hosted API URL by default; local development uses port 5000. After deployment, run the seed script once against the production database if demo accounts are needed.
+The hosted Express API is available at `https://digital-wallet-settlement.vercel.app/api`; its local development address is `http://localhost:5000/api`. The API allows the deployed frontend origin `https://digital-wallet-settlement-kiby.vercel.app` and local development origin `http://localhost:5173`. The repository also includes a Render blueprint for deploying the Express API and a Vercel rewrite configuration for the React single-page app. For a separate deployment, configure `CLIENT_URL` with any additional frontend origins and set `VITE_API_URL` in Vercel to the deployed API URL ending in `/api`. Production frontend builds use the hosted API URL by default; local development uses port 5000. After deployment, run the seed script once against the production database if demo accounts are needed.
 
 ## Main workflows
 

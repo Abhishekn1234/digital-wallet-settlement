@@ -11,10 +11,11 @@ const notFound = require("./middleware/notfoundMiddleware");
 const errorHandler = require("./middleware/errorMiddleware");
 
 const app = express();
-const allowedOrigins = (process.env.CLIENT_URL || "http://localhost:5173")
-  .split(",")
-  .map((origin) => origin.trim())
-  .filter(Boolean);
+const allowedOrigins = new Set([
+  "http://localhost:5173",
+  "https://digital-wallet-settlement-kiby.vercel.app",
+  ...(process.env.CLIENT_URL || "").split(","),
+].map((origin) => origin.trim()).filter(Boolean));
 
 app.disable("x-powered-by");
 app.use((req, res, next) => {
@@ -26,7 +27,7 @@ app.use((req, res, next) => {
 app.use(
   cors({
     origin(origin, callback) {
-      if (!origin || allowedOrigins.includes(origin))
+      if (!origin || allowedOrigins.has(origin))
         return callback(null, true);
       return callback(
         Object.assign(new Error("Origin is not allowed by CORS"), {
