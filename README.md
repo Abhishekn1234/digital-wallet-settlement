@@ -56,7 +56,7 @@ npm install
 npm run dev
 ```
 
-Open `http://localhost:5173`. The frontend API URL defaults to `http://localhost:5000/api`; override it with `VITE_API_URL` in `frontend/.env` when needed.
+Open `http://localhost:5173`. During local development, the frontend connects to `http://localhost:5000/api`. Production builds default to the hosted backend at `https://digital-wallet-settlement.vercel.app/api`. Set `VITE_API_URL` in `frontend/.env` to override either default. The hosted API health check is `https://digital-wallet-settlement.vercel.app/api/health`.
 
 ## Demo accounts
 
@@ -70,7 +70,7 @@ The backend seed script refreshes all three accounts and prints their details. T
 
 ## Deployment setup
 
-The repository includes a Render blueprint for the Express API and a Vercel rewrite configuration for the React single-page app. Push the project to your GitHub repository, create the API service from `render.yaml`, and deploy `frontend/` as a Vercel project. Configure `MONGO_URI` and the deployed frontend origin as `CLIENT_URL` in Render. Set `VITE_API_URL` in Vercel to the deployed API URL ending in `/api`. After deployment, run the seed script once against the production database if demo accounts are needed. The host accounts, GitHub repository, and final public URLs must be supplied and configured by the project owner.
+The hosted Express API is available at `https://digital-wallet-settlement.vercel.app/api`; its local development address is `http://localhost:5000/api`. The repository also includes a Render blueprint for deploying the Express API and a Vercel rewrite configuration for the React single-page app. For a separate deployment, create the API service from `render.yaml`, configure `MONGO_URI` and the frontend origin as `CLIENT_URL`, then set `VITE_API_URL` in Vercel to the deployed API URL ending in `/api`. Production frontend builds use the hosted API URL by default; local development uses port 5000. After deployment, run the seed script once against the production database if demo accounts are needed.
 
 ## Main workflows
 
@@ -83,7 +83,7 @@ The repository includes a Render blueprint for the Express API and a Vercel rewr
 
 ## Application flow and connections
 
-The browser UI and API run as separate processes. React is served at `http://localhost:5173`; its Axios client sends JSON requests to the Express API at `http://localhost:5000/api`. Express routes requests to controllers, controllers call services for business rules, and services read or update MongoDB through Mongoose models. The browser never connects directly to MongoDB.
+The browser UI and API run as separate processes. React is served at `http://localhost:5173`; its Axios client sends JSON requests to the local Express API at `http://localhost:5000/api` during development and to `https://digital-wallet-settlement.vercel.app/api` in production. Express routes requests to controllers, controllers call services for business rules, and services read or update MongoDB through Mongoose models. The browser never connects directly to MongoDB.
 
 ```mermaid
 flowchart LR

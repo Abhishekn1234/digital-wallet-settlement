@@ -30,6 +30,8 @@ For Atlas, skip `npm run db:local` and run `npm run seed`, `npm run db:migrate`,
 
 For Render deployment, the repository-level `render.yaml` creates the API web service. Set `MONGO_URI` to the Atlas database URI and `CLIENT_URL` to the deployed frontend origin in the Render environment. Render generates `JWT_SECRET` from the blueprint configuration.
 
+The hosted API address is `https://digital-wallet-settlement.vercel.app/api`; its health check is `https://digital-wallet-settlement.vercel.app/api/health`. When running locally, the API listens at `http://localhost:5000/api` by default.
+
 Stop any running backend before `npm run db:migrate`. It replaces the prior ledger uniqueness index with indexes that support both payment and wallet-credit entries. The local MongoDB files live in the ignored `.local-mongo/` folder. `npm run dev` runs the API through nodemon and connects to the database configured in `.env`. Use `npm run db:local` to start the local replica set separately, or `npm run dev:local` to launch the local database and API together. For Atlas, do not run the local database command; set the Atlas URI in `.env` and use `npm run dev`. If using Docker Compose, start it with `docker compose up -d` and configure `MONGO_URI=mongodb://127.0.0.1:27017/pocketpay?replicaSet=rs0` instead.
 
 ## Environment variables
@@ -108,7 +110,7 @@ Wallet credit writes `WALLET_FUNDING/DEBIT` and `CUSTOMER_WALLET/CREDIT` entries
 
 ## API reference
 
-Base URL: `http://localhost:5000/api`. Health check: `GET /api/health`.
+Local base URL: `http://localhost:5000/api`. Hosted base URL: `https://digital-wallet-settlement.vercel.app/api`. Health check: `GET /api/health` (hosted: `https://digital-wallet-settlement.vercel.app/api/health`).
 
 See [API.md](API.md) for full request and response behavior, route roles, pagination, and payloads. Protected routes require a signed JWT and verify the current user role from MongoDB.
 

@@ -11,13 +11,13 @@ npm install
 npm run dev
 ```
 
-Open `http://localhost:5173`. The API URL defaults to `http://localhost:5000/api`. To change it, create `frontend/.env`:
+Open `http://localhost:5173`. Local development uses `http://localhost:5000/api`; production builds use the hosted API at `https://digital-wallet-settlement.vercel.app/api`. The hosted API health check is `https://digital-wallet-settlement.vercel.app/api/health`. To override the selected address, create `frontend/.env`:
 
 ```text
 VITE_API_URL=http://localhost:5000/api
 ```
 
-For Vercel deployment, use this folder as the project root, keep the default Vite build command and `dist` output directory, and set `VITE_API_URL` to the deployed backend URL ending in `/api`. `vercel.json` includes the SPA fallback for direct route navigation.
+For Vercel deployment, use this folder as the project root and keep the default Vite build command and `dist` output directory. Production builds use `https://digital-wallet-settlement.vercel.app/api` unless `VITE_API_URL` is configured in the Vercel project. `vercel.json` includes the SPA fallback for direct route navigation. Local development continues to use port 5000 by default.
 
 See the [root README](../README.md) for starting MongoDB and the backend. See [Backend API reference](../backend/API.md) for request routes and roles.
 
@@ -64,7 +64,7 @@ Customer and merchant directories and transaction history tables support server-
 
 ## Frontend request flow
 
-The user interacts with a React page. That page calls a domain API function such as `customerApi` or `adminApi`; the function uses the shared Axios client and sends a JSON request to `VITE_API_URL` (by default `http://localhost:5000/api`). For protected requests, the client reads the JWT from the Redux session and adds an `Authorization: Bearer <token>` header. The API response is returned to the page, which updates local view state and renders the latest values or a toast.
+The user interacts with a React page. That page calls a domain API function such as `customerApi` or `adminApi`; the function uses the shared Axios client and sends a JSON request to `http://localhost:5000/api` in local development or `https://digital-wallet-settlement.vercel.app/api` in production. `VITE_API_URL` overrides these defaults. For protected requests, the client reads the JWT from the Redux session and adds an `Authorization: Bearer <token>` header. The API response is returned to the page, which updates local view state and renders the latest values or a toast.
 
 At login, the auth API returns a token and user role. `useAuth` dispatches the session to Redux, and the store persists it to local storage so a page reload keeps the signed-in state. Role-protected routes choose the correct customer, merchant, or Operations pages. If a request reports an expired or invalid session, the shared client clears the session and the user must sign in again. The frontend talks only to the HTTP API; it has no direct MongoDB connection.
 
