@@ -44,7 +44,13 @@ See the [root README](../README.md) for starting MongoDB and the backend. See [B
 - Process simulated settlement batches.
 - Inspect ledger entries and run reconciliation.
 
-The seeded customer signs in with `alex.morgan@example.test` and can also use the legacy demo ID `231770000001`. Customer registration and Operations-created customer accounts use email addresses. The seeded merchant logs in as `mer_demo_001`. New merchant login IDs and merchant IDs are generated in sequence by the backend and displayed in a toast after creation. New customer wallets start at zero. The demo customer wallet is seeded with LRD 25,000.00.
+| Role | Demo profile | Login | Password |
+| --- | --- | --- | --- |
+| Customer | Alex Morgan · mobile `231770000001` · wallet `WALLET_DEMO_001` · LRD 25,000.00 starting balance | `alex.morgan@example.test` or `231770000001` | `1234` |
+| Merchant | Harbor Market · `mer_demo_001` · RETAIL · phone `231770000002` · POS online | `mer_demo_001` | `1234` |
+| Operations admin | Operations Admin · ADMIN role | `admin` | `admin123` |
+
+The login screen's quick demo cards fill these accounts. Customer registration and Operations-created customer accounts use email addresses. New merchant login IDs and merchant IDs are generated in sequence by the backend and displayed in a toast after creation. New customer wallets start at zero. The demo customer wallet is seeded with LRD 25,000.00.
 
 ## State, API, and shared components
 

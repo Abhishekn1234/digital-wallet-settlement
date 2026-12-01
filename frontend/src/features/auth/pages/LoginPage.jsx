@@ -11,9 +11,20 @@ const demos = {
     label: "Customer",
     identifier: "alex.morgan@example.test",
     password: "1234",
+    details: "Alex Morgan · ID 231770000001 · Mobile 231770000001",
   },
-  MERCHANT: { label: "Merchant", identifier: "mer_demo_001", password: "1234" },
-  ADMIN: { label: "Operations", identifier: "admin", password: "admin123" },
+  MERCHANT: {
+    label: "Merchant",
+    identifier: "mer_demo_001",
+    password: "1234",
+    details: "Harbor Market · RETAIL · Phone 231770000002",
+  },
+  ADMIN: {
+    label: "Operations",
+    identifier: "admin",
+    password: "admin123",
+    details: "Operations Admin · ADMIN",
+  },
 };
 const destination = {
   CUSTOMER: "/customer/dashboard",
@@ -265,6 +276,7 @@ export default function LoginPage() {
                     <small>
                       {demo.identifier} · {demo.password}
                     </small>
+                    <small>{demo.details}</small>
                   </button>
                 ))}
               </div>

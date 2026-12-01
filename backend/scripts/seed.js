@@ -6,10 +6,12 @@ const Customer = require("../models/Customer");
 const Merchant = require("../models/Merchant");
 const Wallet = require("../models/Wallet");
 
-async function ensureUser(identifier, password, role) {
+async function ensureUser(identifier, password, role, displayName) {
   let user = await User.findOne({ identifier });
-  if (!user) user = await User.create({ identifier, password, role });
+  if (!user)
+    user = await User.create({ identifier, displayName, password, role });
   else {
+    user.displayName = displayName;
     user.password = password;
     user.role = role;
     user.isActive = true;
@@ -20,7 +22,12 @@ async function ensureUser(identifier, password, role) {
 
 async function seed() {
   await connectDB();
-  const customerUser = await ensureUser("231770000001", "1234", "CUSTOMER");
+  const customerUser = await ensureUser(
+    "231770000001",
+    "1234",
+    "CUSTOMER",
+    "Alex Morgan",
+  );
   const customer = await Customer.findOneAndUpdate(
     { user: customerUser._id },
     {
@@ -49,7 +56,12 @@ async function seed() {
       currency: "LRD",
     });
 
-  const merchantUser = await ensureUser("mer_demo_001", "1234", "MERCHANT");
+  const merchantUser = await ensureUser(
+    "mer_demo_001",
+    "1234",
+    "MERCHANT",
+    "Harbor Market",
+  );
   await Merchant.findOneAndUpdate(
     { user: merchantUser._id },
     {
@@ -71,10 +83,15 @@ async function seed() {
       setDefaultsOnInsert: true,
     },
   );
-  await ensureUser("admin", "admin123", "ADMIN");
+  await ensureUser("admin", "admin123", "ADMIN", "Operations Admin");
+  console.log("Demo accounts ready:");
   console.log(
-    "Demo accounts ready: customer 231770000001 / 1234; merchant mer_demo_001 / 1234; admin / admin123",
+    "Customer: Alex Morgan | email alex.morgan@example.test | account ID 231770000001 | mobile 231770000001 | password 1234 | wallet WALLET_DEMO_001",
   );
+  console.log(
+    "Merchant: Harbor Market | merchant ID mer_demo_001 | phone 231770000002 | category RETAIL | password 1234",
+  );
+  console.log("Operations: Operations Admin | login admin | password admin123");
 }
 
 seed()

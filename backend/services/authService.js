@@ -11,6 +11,7 @@ const {
 
 const safeUser = (user, email) => ({
   id: user._id,
+  displayName: user.displayName || "",
   ...(user.role === "CUSTOMER"
     ? { email: email || user.identifier }
     : { identifier: user.identifier }),
@@ -92,7 +93,14 @@ async function registerCustomer(input) {
   try {
     await session.withTransaction(async () => {
       const [user] = await User.create(
-        [{ identifier: normalizedEmail, password, role: "CUSTOMER" }],
+        [
+          {
+            identifier: normalizedEmail,
+            displayName: name.trim(),
+            password,
+            role: "CUSTOMER",
+          },
+        ],
         { session },
       );
       const [customer] = await Customer.create(

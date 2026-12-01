@@ -60,13 +60,13 @@ Open `http://localhost:5173`. The frontend API URL defaults to `http://localhost
 
 ## Demo accounts
 
-| Role | Email or account ID | PIN or password | Landing page |
-| --- | --- | --- | --- |
-| Customer | `alex.morgan@example.test` | `1234` | `/customer/dashboard` |
-| Merchant | `mer_demo_001` | `1234` | `/merchant/dashboard` |
-| Operations admin | `admin` | `admin123` | `/admin/dashboard` |
+| Role | Demo profile | Login | PIN or password | Landing page |
+| --- | --- | --- | --- | --- |
+| Customer | Alex Morgan · mobile `231770000001` · wallet `WALLET_DEMO_001` · LRD 25,000.00 starting balance | `alex.morgan@example.test` or account ID `231770000001` | `1234` | `/customer/dashboard` |
+| Merchant | Harbor Market · merchant ID `mer_demo_001` · RETAIL · phone `231770000002` · POS online | `mer_demo_001` | `1234` | `/merchant/dashboard` |
+| Operations admin | Operations Admin · ADMIN role | `admin` | `admin123` | `/admin/dashboard` |
 
-The backend seed script refreshes these accounts. The demo customer can also sign in with the legacy mobile account ID `231770000001`. It creates the demo customer's LRD 25,000.00 starting balance only when the wallet is first created. Customer registration uses an email address and is also available from the login screen; registered wallets start at zero. Operations can create customers by email and merchants from their directory pages, then add simulated wallet credits from the customer directory. Merchant IDs and merchant login IDs are assigned automatically in sequence.
+The backend seed script refreshes all three accounts and prints their details. The demo customer's email and assignment account ID both work for sign-in. The seed creates the customer's LRD 25,000.00 starting balance only when the wallet is first created. Customer registration uses an email address and is also available from the login screen; registered wallets start at zero. Operations can create customers by email and merchants from their directory pages, then add simulated wallet credits from the customer directory. Merchant IDs and merchant login IDs are assigned automatically in sequence.
 
 ## Deployment setup
 

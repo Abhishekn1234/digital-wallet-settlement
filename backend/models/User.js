@@ -10,6 +10,7 @@ const userSchema = new mongoose.Schema(
       trim: true,
       index: true,
     },
+    displayName: { type: String, trim: true, default: "" },
     password: { type: String, required: true, minlength: 4, select: false },
     role: {
       type: String,

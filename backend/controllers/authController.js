@@ -16,6 +16,7 @@ const me = asyncHandler(async (req, res) =>
   success(res, {
     id: req.user._id,
     identifier: req.user.identifier,
+    displayName: req.user.displayName,
     role: req.user.role,
   }),
 );

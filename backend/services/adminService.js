@@ -141,7 +141,14 @@ async function createCustomer(input) {
   try {
     await session.withTransaction(async () => {
       const [user] = await User.create(
-        [{ identifier: normalizedEmail, password, role: "CUSTOMER" }],
+        [
+          {
+            identifier: normalizedEmail,
+            displayName: name.trim(),
+            password,
+            role: "CUSTOMER",
+          },
+        ],
         { session },
       );
       [customer] = await Customer.create(
@@ -223,7 +230,14 @@ async function createMerchant(input) {
       const merchantId =
         "mer_demo_" + String(counter.sequence).padStart(3, "0");
       const [user] = await User.create(
-        [{ identifier: merchantId, password, role: "MERCHANT" }],
+        [
+          {
+            identifier: merchantId,
+            displayName: businessName.trim(),
+            password,
+            role: "MERCHANT",
+          },
+        ],
         { session },
       );
       [merchant] = await Merchant.create(
