@@ -27,10 +27,14 @@ async function shutdown(signal) {
   process.exit(0);
 }
 
-process.on("SIGINT", () => shutdown("SIGINT"));
-process.on("SIGTERM", () => shutdown("SIGTERM"));
+if (process.env.VERCEL) {
+  module.exports = app;
+} else {
+  process.on("SIGINT", () => shutdown("SIGINT"));
+  process.on("SIGTERM", () => shutdown("SIGTERM"));
 
-start().catch((error) => {
-  console.error("Server startup failed:", error.message);
-  process.exit(1);
-});
+  start().catch((error) => {
+    console.error("Server startup failed:", error.message);
+    process.exit(1);
+  });
+}
